@@ -4,12 +4,17 @@ import { formatDistance } from '../utils/distance';
 
 function openInMaps(c: Cafe) {
   const label = encodeURIComponent(c.name);
+  const web = `https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}`;
+  if (Platform.OS === 'web') {
+    window.open(web, '_blank', 'noopener');
+    return;
+  }
   const url =
     Platform.OS === 'ios'
       ? `http://maps.apple.com/?ll=${c.lat},${c.lon}&q=${label}`
       : `geo:${c.lat},${c.lon}?q=${c.lat},${c.lon}(${label})`;
   Linking.openURL(url).catch(() =>
-    Linking.openURL(`https://www.google.com/maps/search/?api=1&query=${c.lat},${c.lon}`),
+    Linking.openURL(web),
   );
 }
 
