@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar';
 import * as Location from 'expo-location';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, FlatList, Linking, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { CafeCard } from './src/components/CafeCard';
 import { fetchNearbyCafes } from './src/services/overpass';
@@ -92,10 +92,16 @@ function CafesScreen() {
     return (
       <SafeAreaView style={styles.center}>
         <Text style={styles.title}>Konum izni gerekli</Text>
-        <Text style={styles.muted}>Yakındaki kafeleri bulmak için konumuna erişmemiz gerekiyor.</Text>
-        <Pressable style={styles.button} onPress={() => Linking.openSettings()}>
-          <Text style={styles.buttonText}>Ayarları aç</Text>
-        </Pressable>
+        <Text style={styles.muted}>
+          {Platform.OS === 'web'
+            ? 'Tarayıcının adres çubuğundaki kilit simgesinden konum iznini açıp sayfayı yenile.'
+            : 'Yakındaki kafeleri bulmak için konumuna erişmemiz gerekiyor.'}
+        </Text>
+        {Platform.OS !== 'web' ? (
+          <Pressable style={styles.button} onPress={() => Linking.openSettings()}>
+            <Text style={styles.buttonText}>Ayarları aç</Text>
+          </Pressable>
+        ) : null}
       </SafeAreaView>
     );
   }
